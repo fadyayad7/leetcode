@@ -1,17 +1,35 @@
 package dev.fadyayad;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.print("Hello and welcome!");
+import org.junit.Assert;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+
+    public static int[] twoSum(int[] nums, int target) {
+
+        Map<Integer, Integer> complementaryMap = new HashMap<>();
+        int complementary = 0;
+
+        for (int i=0; i<nums.length; i++){
+            complementary = target - nums[i];
+            if (complementaryMap.containsKey(complementary)){
+                return new int[]{complementaryMap.get(complementary), i};
+            }
+
+            complementaryMap.put(nums[i], i);
         }
+
+        return new int[]{0, 0};
+
+        // [2,7,11,15], target = 9
+        // 2 -> 7 , 7 -> 2, 11 -> -2, 15 -> -6
+    }
+
+    public static void main(String[] args) {
+        Assert.assertArrayEquals(new int[]{0, 1}, twoSum(new int[]{2, 7, 11, 15}, 9));
+        Assert.assertArrayEquals(new int[]{1, 2}, twoSum(new int[]{3,2,4}, 6));
+        Assert.assertArrayEquals(new int[]{0, 1}, twoSum(new int[]{3,3}, 6));
     }
 }
