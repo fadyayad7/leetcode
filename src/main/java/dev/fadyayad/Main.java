@@ -1,17 +1,39 @@
 package dev.fadyayad;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.print("Hello and welcome!");
+import org.junit.Assert;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+import java.util.Arrays;
+
+public class Main {
+
+    public static int longestConsecutive(int[] nums) {
+        int maxLength = 0;
+        Arrays.sort(nums);
+        int dupl = 0;
+
+        int l=0;
+        for (int i=0; i<nums.length; i++){
+
+            if((i !=0) && (nums[i] - nums[i-1] > 1)){
+                l = i;
+                dupl=0;
+                continue;
+            }
+
+            if ((i !=0) && (nums[i] == nums[i-1])) dupl++;
+
+            maxLength = Math.max(maxLength, i - l + 1 - dupl);
         }
+
+        return maxLength;
+        // [100,4,200,1,3,2]
+        // [1,2,3,4,100,200]
+        // [0,1,1,2]
+    }
+
+    public static void main(String[] args) {
+        Assert.assertEquals(4, longestConsecutive(new int[]{100,4,200,1,3,2}));
+        Assert.assertEquals(9, longestConsecutive(new int[]{0,3,7,2,5,8,4,6,0,1}));
+        Assert.assertEquals(3, longestConsecutive(new int[]{1,0,1,2}));
     }
 }
