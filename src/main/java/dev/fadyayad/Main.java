@@ -1,17 +1,26 @@
 package dev.fadyayad;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.print("Hello and welcome!");
+import org.junit.Assert;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+public class Main {
+    public static int maxProfit(int[] prices) {
+        int maxProfit = 0;
+        int l=0;
+        int profit = 0;
+        for(int i=0; i<prices.length; i++){
+            profit = prices[i] - prices[l];
+            if(profit < 0){
+                l = i;
+                continue;
+            }
+
+            maxProfit = Math.max(maxProfit, profit);
         }
+        return maxProfit;
+    }
+
+    public static void main(String[] args) {
+        Assert.assertEquals(5, maxProfit(new int[]{7,1,5,3,6,4}));
+        Assert.assertEquals(0, maxProfit(new int[]{7,6,4,3,1}));
     }
 }
