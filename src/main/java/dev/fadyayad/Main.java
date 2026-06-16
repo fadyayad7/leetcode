@@ -1,17 +1,50 @@
 package dev.fadyayad;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.print("Hello and welcome!");
+// permutation in a string
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+
+    public static boolean arrayEquals(int[] arr1, int[] arr2){
+        for (int i=0; i<arr1.length; i++)
+            if (arr1[i] != arr2[i])
+                return false;
+        return true;
+    }
+
+    public static boolean checkInclusion(String s1, String s2) {
+        int n1 = s1.length();
+        int n2 = s2.length();
+
+        if (n1 > n2) return false;
+
+        int[] s1Count = new int[26];
+        for(char c: s1.toCharArray()){
+            s1Count[c - 'a']++;
         }
+
+        int[] windowCount = new int[26];
+        for (int i=0; i<n2; i++){
+            windowCount[s2.charAt(i) - 'a']++;
+            if (i >= n1) {
+                windowCount[s2.charAt(i - n1) - 'a']--;
+            }
+
+            if (arrayEquals(s1Count, windowCount)) {
+                return true;
+            }
+        }
+
+        return false;
+
+        // ab --->> eidbaooo
+    }
+
+    public static void main(String[] args) {
+        System.out.println(checkInclusion("ab", "eidbaooo"));
+        System.out.println(checkInclusion("ab", "eidboaoo"));
     }
 }
